@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap');
+
+:root {
+    --bg-color: #0a0a0c;
+    --text-color: #ffffff;
+    --primary-glow: rgba(0, 216, 255, 0.3);
+    --secondary-glow: rgba(255, 62, 0, 0.3);
+}
+
+body {
+    margin: 0;
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#root {
+    width: 100%;
+}
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    padding: 2rem;
+    position: relative;
+
+    &::before {
+        content: '';
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        background: var(--primary-glow);
+        filter: blur(100px);
+        border-radius: 50%;
+        top: -50px;
+        left: -50px;
+        z-index: -1;
+        animation: float 10s infinite alternate ease-in-out;
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        background: var(--secondary-glow);
+        filter: blur(100px);
+        border-radius: 50%;
+        bottom: -50px;
+        right: -50px;
+        z-index: -1;
+        animation: float 8s infinite alternate-reverse ease-in-out;
+    }
+}
+
+.game-header {
+    text-align: center;
+
+    h1 {
+        font-size: 3rem;
+        margin: 0;
+        font-weight: 600;
+        letter-spacing: -1px;
+        background: linear-gradient(to right, #ffffff, #888);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.5);
+        margin-top: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+}
+
+.status-badge {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    font-weight: 400;
+    margin-bottom: 2rem;
+    transition: all 0.3s ease;
+
+    &.has-winner {
+        background: rgba(0, 216, 255, 0.15);
+        border-color: rgba(0, 216, 255, 0.3);
+        color: #00d8ff;
+        font-weight: 600;
+        transform: scale(1.1);
+        box-shadow: 0 0 20px rgba(0, 216, 255, 0.2);
+    }
+}
+
+.reset-button {
+    margin-top: 2rem;
+    background: white;
+    color: black;
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+        background: #f0f0f0;
+    }
+
+    &:active {
+        transform: scale(0.95);
+    }
+}
+
+.game-footer {
+    margin-top: 3rem;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+@keyframes float {
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(40px, 40px);
+    }
+}
