@@ -1,9 +1,6 @@
 import { useState, useCallback } from 'react';
-import { TttBoard, TttSquare } from './components/stencil-generated/components';
+import { TttBoard } from './components/stencil-generated/components';
 import './App.scss';
-
-// Prevent tree-shaking of TttSquare since it's used as a custom element inside TttBoard
-const _unused = [TttSquare];
 
 function App() {
   const [squares, setSquares] = useState<(string | null)[]>(Array(9).fill(null));
