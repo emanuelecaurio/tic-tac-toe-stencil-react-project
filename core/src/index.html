@@ -45,7 +45,7 @@
 
   <script>
     const board = document.getElementById('preview-board');
-    board.addEventListener('squareClic', (e) => {
+    board.addEventListener('squareClick', (e) => {
       const index = e.detail;
       const squares = [...board.squares];
       if (!squares[index]) {
